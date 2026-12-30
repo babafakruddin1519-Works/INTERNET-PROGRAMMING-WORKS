@@ -1,0 +1,514 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Library Management System</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f2f5fa;
+    color: #222;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav {
+    background: #2563eb;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: yellow;
+}
+
+.container {
+    width: 90%;
+    margin: 25px auto;
+}
+
+h2 {
+    color: #172554;
+    margin-bottom: 15px;
+}
+
+.section {
+    background: white;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+input, select {
+    padding: 12px;
+    margin: 8px 0;
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    padding: 11px 18px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:hover {
+    background: #172554;
+}
+
+.book {
+    display: inline-block;
+    width: 220px;
+    background: #eff6ff;
+    padding: 18px;
+    margin: 10px;
+    border-radius: 8px;
+    vertical-align: top;
+}
+
+.book h3 {
+    color: #1e40af;
+    margin-bottom: 10px;
+}
+
+.hidden {
+    display: none;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: #2563eb;
+    color: white;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+}
+
+.dashboard {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.card {
+    flex: 1;
+    min-width: 150px;
+    background: #dbeafe;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.card h3 {
+    color: #1e40af;
+    margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 College Library Management System</h1>
+    <p>Smart Library – Learn, Read and Grow</p>
+</header>
+
+<nav>
+    <a href="#" onclick="showSection('home')">Home</a>
+    <a href="#" onclick="showSection('books')">Books</a>
+    <a href="#" onclick="showSection('login')">Login</a>
+    <a href="#" onclick="showSection('student')">Student</a>
+    <a href="#" onclick="showSection('admin')">Admin</a>
+    <a href="#" onclick="showSection('materials')">Materials</a>
+    <a href="#" onclick="showSection('contact')">Contact</a>
+</nav>
+
+<div class="container">
+
+<!-- HOME -->
+<section id="home" class="section">
+    <h2>Welcome to Our College Library</h2>
+    <p>Access thousands of books and study materials online.</p>
+    <br>
+    <div class="dashboard">
+        <div class="card">
+            <h3 id="totalBooks">3</h3>
+            <p>Total Books</p>
+        </div>
+        <div class="card">
+            <h3>2</h3>
+            <p>Students</p>
+        </div>
+        <div class="card">
+            <h3>1</h3>
+            <p>Books Issued</p>
+        </div>
+    </div>
+</section>
+
+<!-- BOOKS -->
+<section id="books" class="section hidden">
+    <h2>Book Catalog</h2>
+
+    <input type="text" id="search"
+    placeholder="Search books by title or author..."
+    onkeyup="searchBooks()">
+
+    <div id="bookList">
+
+        <div class="book">
+            <h3>Python Programming</h3>
+            <p>Author: John Smith</p>
+            <p>Category: Programming</p>
+            <p>Available: 5</p>
+        </div>
+
+        <div class="book">
+            <h3>Artificial Intelligence</h3>
+            <p>Author: Stuart Russell</p>
+            <p>Category: AI & ML</p>
+            <p>Available: 3</p>
+        </div>
+
+        <div class="book">
+            <h3>Data Structures</h3>
+            <p>Author: Mark Allen</p>
+            <p>Category: Computer Science</p>
+            <p>Available: 4</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="section hidden">
+    <h2>User Login</h2>
+
+    <input type="text" id="username"
+    placeholder="Enter Username">
+
+    <input type="password" id="password"
+    placeholder="Enter Password">
+
+    <select id="role">
+        <option value="student">Student Login</option>
+        <option value="admin">Admin Login</option>
+    </select>
+
+    <button onclick="login()">Login</button>
+
+    <p id="loginMessage"></p>
+</section>
+
+<!-- STUDENT DASHBOARD -->
+<section id="student" class="section hidden">
+    <h2>Student Dashboard</h2>
+
+    <div class="dashboard">
+        <div class="card">
+            <h3>My Profile</h3>
+            <p>Student Details</p>
+        </div>
+
+        <div class="card">
+            <h3>Borrow History</h3>
+            <p>Issued Books</p>
+        </div>
+
+        <div class="card">
+            <h3>Fine</h3>
+            <p id="fine">₹0</p>
+        </div>
+    </div>
+
+    <h2 style="margin-top:20px">My Borrow History</h2>
+
+    <table>
+        <tr>
+            <th>Book Name</th>
+            <th>Issue Date</th>
+            <th>Expiry Date</th>
+            <th>Status</th>
+        </tr>
+
+        <tr>
+            <td>Python Programming</td>
+            <td>20-12-2026</td>
+            <td>05-01-2027</td>
+            <td>Issued</td>
+        </tr>
+    </table>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section id="admin" class="section hidden">
+    <h2>Admin Dashboard</h2>
+
+    <h3>Add New Book</h3>
+
+    <input type="text" id="bookName"
+    placeholder="Enter Book Name">
+
+    <input type="text" id="author"
+    placeholder="Enter Author Name">
+
+    <input type="number" id="quantity"
+    placeholder="Enter Quantity">
+
+    <button onclick="addBook()">Add Book</button>
+
+    <h3 style="margin-top:20px">Manage Books</h3>
+
+    <table id="adminTable">
+        <tr>
+            <th>Book Name</th>
+            <th>Author</th>
+            <th>Quantity</th>
+            <th>Action</th>
+        </tr>
+    </table>
+
+    <h3 style="margin-top:20px">Issue Book</h3>
+    <input type="text" id="issueStudent"
+    placeholder="Student Name">
+
+    <input type="text" id="issueBook"
+    placeholder="Book Name">
+
+    <button onclick="issueBook()">Issue Book</button>
+
+    <h3 style="margin-top:20px">Calculate Fine</h3>
+    <input type="number" id="days"
+    placeholder="Enter overdue days">
+
+    <button onclick="calculateFine()">Calculate</button>
+
+    <p id="fineResult"></p>
+</section>
+
+<!-- MATERIALS -->
+<section id="materials" class="section hidden">
+    <h2>Study Materials</h2>
+
+    <label>Select Year</label>
+    <select id="year">
+        <option>First Year</option>
+        <option>Second Year</option>
+        <option>Third Year</option>
+        <option>Fourth Year</option>
+    </select>
+
+    <label>Select Semester</label>
+    <select id="semester">
+        <option>Semester 1</option>
+        <option>Semester 2</option>
+    </select>
+
+    <h3>Available Materials</h3>
+
+    <p>HTML Notes</p>
+    <a href="html-notes.pdf" download>Download HTML Notes</a>
+
+    <br><br>
+
+    <p>Python Notes</p>
+    <a href="python-notes.pdf" download>Download Python Notes</a>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section hidden">
+    <h2>Contact Us</h2>
+
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Your Email">
+    <input type="text" placeholder="Subject">
+
+    <input type="text" placeholder="Your Message">
+
+    <button onclick="alert('Message submitted!')">
+        Send Message
+    </button>
+</section>
+
+</div>
+
+<footer>
+    <p>© 2026 College Library Management System</p>
+    <p>Designed for Students and Librarians</p>
+</footer>
+
+<script>
+
+// Navigation
+function showSection(id) {
+    document.querySelectorAll('.container section')
+    .forEach(section => {
+        section.classList.add('hidden');
+    });
+
+    document.getElementById(id).classList.remove('hidden');
+}
+
+// Search Books
+function searchBooks() {
+    let input = document.getElementById("search")
+    .value.toLowerCase();
+
+    let books = document.querySelectorAll("#bookList .book");
+
+    books.forEach(book => {
+        book.style.display =
+        book.innerText.toLowerCase().includes(input)
+        ? "inline-block" : "none";
+    });
+}
+
+// Login
+function login() {
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+    let role = document.getElementById("role").value;
+
+    if (username === "" || password === "") {
+        document.getElementById("loginMessage").innerText =
+        "Please enter all details.";
+        return;
+    }
+
+    document.getElementById("loginMessage").innerText =
+    "Welcome " + username + "!";
+
+    if (role === "admin") {
+        showSection("admin");
+    } else {
+        showSection("student");
+    }
+}
+
+// Add Book
+function addBook() {
+    let name = document.getElementById("bookName").value;
+    let author = document.getElementById("author").value;
+    let quantity = document.getElementById("quantity").value;
+
+    if (!name || !author || !quantity || Number(quantity) < 1) {
+        alert("Please enter valid book details.");
+        return;
+    }
+
+    let table = document.getElementById("adminTable");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerText = name;
+    row.insertCell(1).innerText = author;
+    row.insertCell(2).innerText = quantity;
+
+    let action = row.insertCell(3);
+    let button = document.createElement("button");
+    button.innerText = "Delete";
+
+    button.onclick = function() {
+        row.remove();
+    };
+
+    action.appendChild(button);
+
+    let book = document.createElement("div");
+    book.className = "book";
+
+    let title = document.createElement("h3");
+    title.innerText = name;
+
+    let authorText = document.createElement("p");
+    authorText.innerText = "Author: " + author;
+
+    let quantityText = document.createElement("p");
+    quantityText.innerText = "Available: " + quantity;
+
+    book.append(title, authorText, quantityText);
+    document.getElementById("bookList").appendChild(book);
+
+    document.getElementById("totalBooks").innerText =
+    document.querySelectorAll("#bookList .book").length;
+
+    document.getElementById("bookName").value = "";
+    document.getElementById("author").value = "";
+    document.getElementById("quantity").value = "";
+}
+
+// Issue Book
+function issueBook() {
+    let student = document.getElementById("issueStudent").value;
+    let book = document.getElementById("issueBook").value;
+
+    if (student === "" || book === "") {
+        alert("Enter student and book name.");
+        return;
+    }
+
+    alert("Book issued to " + student + ": " + book);
+}
+
+// Fine Calculation
+function calculateFine() {
+    let days = Number(document.getElementById("days").value);
+
+    if (!Number.isInteger(days) || days < 0) {
+        alert("Enter valid overdue days.");
+        return;
+    }
+
+    let fine = days * 5;
+
+    document.getElementById("fineResult").innerText =
+    "Total Fine: ₹" + fine;
+}
+
+</script>
+
+</body>
+</html>
