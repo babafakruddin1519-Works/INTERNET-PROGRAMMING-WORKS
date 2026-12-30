@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semantic Elements and Multimedia Controls</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #243247;
+      background: #f2f5fa;
+    }
+    header, nav, main, footer {
+      max-width: 960px;
+      margin: 18px auto;
+      padding: 20px;
+    }
+    header {
+      color: white;
+      background: #194b7a;
+      border-radius: 12px;
+    }
+    nav {
+      background: #dceaf7;
+      border-radius: 8px;
+    }
+    nav a {
+      margin-right: 18px;
+      color: #123f68;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    main {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.08);
+    }
+    section, article, aside {
+      margin: 16px 0;
+      padding: 16px;
+      border: 1px solid #d7e0eb;
+      border-radius: 8px;
+    }
+    aside { background: #f5f9fd; }
+    figure { margin: 12px 0; }
+    img { max-width: 100%; border-radius: 8px; }
+    audio, video { display: block; width: 100%; max-width: 640px; margin-top: 10px; }
+    footer {
+      color: #fff;
+      background: #243247;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: #e4effa;
+      color: #194b7a;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Semantic HTML and Multimedia Controls</h1>
+    <p>A small demonstration page using meaningful HTML5 elements.</p>
+    <p><strong>Student:</strong> C. Baba Fakruddin |
+       <strong>Register No.:</strong> 192525094</p>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <a href="#about">About</a>
+    <a href="#article">Article</a>
+    <a href="#media">Multimedia</a>
+  </nav>
+
+  <main>
+    <section id="about">
+      <h2>About This Page</h2>
+      <p>This page demonstrates semantic elements such as
+        <span class="tag">&lt;header&gt;</span>,
+        <span class="tag">&lt;nav&gt;</span>,
+        <span class="tag">&lt;main&gt;</span>,
+        <span class="tag">&lt;section&gt;</span>,
+        <span class="tag">&lt;article&gt;</span>,
+        <span class="tag">&lt;aside&gt;</span> and
+        <span class="tag">&lt;footer&gt;</span>.
+      </p>
+    </section>
+
+    <article id="article">
+      <h2>Why Semantic Elements Matter</h2>
+      <p>Semantic elements describe the purpose of different parts of a web page.
+        They make the page structure easier for developers to understand and can
+        help browsers, search engines and assistive technologies interpret content.</p>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1000"
+             alt="Laptop showing a web development workspace">
+        <figcaption>Figure: A workspace used for web development.</figcaption>
+      </figure>
+    </article>
+
+    <aside>
+      <h2>Quick Note</h2>
+      <p>The <span class="tag">&lt;aside&gt;</span> element contains related
+        information that is separate from the main article, such as a tip or note.</p>
+    </aside>
+
+    <section id="media">
+      <h2>Multimedia Controls</h2>
+      <h3>1. Audio Player</h3>
+      <p>The <span class="tag">&lt;audio controls&gt;</span> element displays
+        built-in play, pause, volume and playback controls. This sample uses a
+        public demo audio file.</p>
+      <audio controls preload="metadata">
+        <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+
+      <h3>2. Video Player</h3>
+      <p>The <span class="tag">&lt;video controls&gt;</span> element displays
+        video playback controls, including play, pause, volume and full-screen
+        options where supported.</p>
+      <video controls preload="metadata" poster="https://www.w3schools.com/html/pic_trulli.jpg">
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        Your browser does not support the video element.
+      </video>
+    </section>
+  </main>
+
+  <footer>
+    <p>Created for the HTML assignment | Register No. 192525094</p>
+  </footer>
+</body>
+</html>
